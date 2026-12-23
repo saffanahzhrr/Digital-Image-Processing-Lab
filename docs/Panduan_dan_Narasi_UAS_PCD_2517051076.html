@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Panduan, Teori, Flowchart &amp; Narasi Video — UAS PCD 2517051076</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+    @bottom-right {
+      content: "Halaman " counter(page) " / " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "UAS PCD • CYPHER::VISION • Saffanah Azzahra (2517051076)";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", -apple-system, Arial, sans-serif;
+    font-size: 9.0pt;
+    line-height: 1.42;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Cover */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: linear-gradient(150deg, #050d0b 0%, #0b241d 55%, #071923 100%);
+    color: #e6fff4;
+    padding: 28mm 20mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.06) 1px, transparent 1px);
+    background-size: 10mm 10mm;
+  }
+  .cover > * { position: relative; z-index: 1; }
+  .cover-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid #00ff88;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 9pt;
+    color: #00ff88;
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+    background: rgba(0,255,136,0.08);
+  }
+  .cover h1 {
+    font-size: 30pt;
+    line-height: 1.15;
+    margin: 0 0 10px;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+  }
+  .cover h1 .accent { color: #00ff88; }
+  .cover h1 .cyan { color: #00d9ff; }
+  .cover-sub {
+    font-size: 13pt;
+    color: #b7ebd6;
+    margin: 0 0 28px;
+    max-width: 155mm;
+  }
+  .cover-box {
+    border-left: 3px solid #00ff88;
+    background: rgba(0,0,0,0.32);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 12px;
+    max-width: 155mm;
+  }
+  .cover-box table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .cover-box td { padding: 4px 6px; border: none; color: #e6fff4; }
+  .cover-box td:first-child { color: #7eeab7; width: 42mm; font-family: Consolas, monospace; font-size: 9pt; }
+  .cover-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .cover-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,255,136,0.3);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .cover-card strong { display: block; color: #00ff88; font-size: 9.5pt; margin-bottom: 3px; }
+  .cover-card span { font-size: 8.5pt; color: #cbd5e1; }
+  .cover-footer {
+    border-top: 1px solid rgba(0,255,136,0.3);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-family: Consolas, monospace;
+    font-size: 8.5pt;
+    color: #94a3b8;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 13.5pt;
+    color: #064e3b;
+    border-bottom: 2px solid #059669;
+    padding-bottom: 3px;
+    margin: 12px 0 7px;
+    page-break-after: avoid;
+  }
+  h2 .num {
+    display: inline-block;
+    background: #059669;
+    color: #fff;
+    font-family: Consolas, monospace;
+    font-size: 10pt;
+    padding: 1px 7px;
+    border-radius: 3px;
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+  h3 {
+    font-size: 11.2pt;
+    color: #0e7490;
+    margin: 12px 0 5px;
+    page-break-after: avoid;
+  }
+  h4 { font-size: 9.8pt; color: #0f172a; margin: 8px 0 4px; }
+  p { margin: 4px 0 7px; text-align: justify; }
+  ul, ol { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+
+  .page-break { page-break-before: always; }
+  .avoid-break { page-break-inside: avoid; }
+
+  /* Boxes */
+  .callout {
+    background: #ecfdf5;
+    border-left: 4px solid #059669;
+    padding: 9px 12px;
+    border-radius: 0 5px 5px 0;
+    margin: 8px 0;
+    page-break-inside: avoid;
+  }
+  .callout-cyan {
+    background: #ecfeff;
+    border-left: 4px solid #0891b2;
+  }
+  .callout-amber {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+  }
+  .callout strong { color: #064e3b; }
+  .callout-cyan strong { color: #155e75; }
+  .callout-amber strong { color: #92400e; }
+
+  .formula {
+    background: #0f172a;
+    color: #6ee7b7;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.1pt;
+    padding: 6px 10px;
+    border-radius: 5px;
+    margin: 4px 0;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+
+  /* Tables */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 8px;
+    font-size: 8.1pt;
+    page-break-inside: avoid;
+  }
+  table.data th {
+    background: #064e3b;
+    color: #ffffff;
+    padding: 4.5px 7px;
+    text-align: left;
+    font-weight: 600;
+  }
+  table.data td {
+    padding: 3.8px 7px;
+    border-bottom: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  table.data tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Flowchart container */
+  .flow-wrap {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+    margin: 7px 0 10px;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .flow-cap {
+    font-size: 8pt;
+    color: #475569;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* Script blocks */
+  .script-seg {
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #059669;
+    border-radius: 0 6px 6px 0;
+    padding: 7px 10px;
+    margin: 6px 0;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .script-text {
+    font-size: 8.7pt;
+    line-height: 1.45;
+    color: #1e293b;
+    margin: 0;
+  }
+  .script-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .script-title { font-weight: 700; color: #064e3b; font-size: 9.8pt; }
+  .script-time {
+    font-family: Consolas, monospace;
+    font-size: 8.2pt;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .stage {
+    background: #fef3c7;
+    color: #78350f;
+    font-size: 8.4pt;
+    padding: 4px 8px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    font-family: "Segoe UI", sans-serif;
+  }
+  .script-text {
+    font-size: 9.2pt;
+    line-height: 1.55;
+    color: #1e293b;
+    margin: 0;
+  }
+  code {
+    font-family: Consolas, monospace;
+    font-size: 8.5pt;
+    background: #e2e8f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<section class="cover">
+  <div class="cover-grid"></div>
+  <div>
+    <div class="cover-badge">&gt;_ PANDUAN LENGKAP + TEORI + FLOWCHART + NARASI VIDEO</div>
+    <h1>CYPHER<span class="accent">::</span><span class="cyan">VISION</span><br/>Proyek UAS Pengolahan Citra Digital</h1>
+    <p class="cover-sub">Dokumentasi lengkap aplikasi web pengolahan citra berbasis HTML5 Canvas &amp; Vanilla JavaScript, panduan memahami ketentuan tugas, dasar teori, diagram flowchart (siap dibuat di Flowgorithm), serta naskah narasi video siap baca.</p>
+
+    <div class="cover-box">
+      <table>
+        <tr><td>NAMA MAHASISWA</td><td><strong>Saffanah Azzahra</strong></td></tr>
+        <tr><td>NPM</td><td><strong>2517051076</strong> (digit ke-9: <code>NPM[9] = 6</code>)</td></tr>
+        <tr><td>TUGAS KHUSUS</td><td><strong>Perbaikan Citra</strong> — No. 1: Perbaikan Intensitas</td></tr>
+        <tr><td>FITUR BONUS</td><td><strong>Pemampatan Citra</strong> — Lossy (JPEG/DCT) vs Lossless (RLE &amp; Huffman)</td></tr>
+        <tr><td>TEMA APLIKASI</td><td>Hacker Dark Mode (Cyber Terminal) — 100% Manual <code>ImageData</code></td></tr>
+        <tr><td>FOLDER PROYEK</td><td><code>D:\PCD\UAS_PCD_2517051076</code></td></tr>
+      </table>
+    </div>
+
+    <div class="cover-cards">
+      <div class="cover-card">
+        <strong>01–04 // FITUR WAJIB</strong>
+        <span>Konversi Warna, Operasi Piksel, Histogram Citra, &amp; Transformasi Geometri.</span>
+      </div>
+      <div class="cover-card">
+        <strong>05 // KHUSUS NPM[9]=6</strong>
+        <span>Brightness, Contrast, Gamma Correction, &amp; Histogram Equalization + Perbandingan Metrik.</span>
+      </div>
+      <div class="cover-card">
+        <strong>06 // BONUS KOMPRESI</strong>
+        <span>JPEG 8×8 DCT + Quantization dibandingkan nyata melawan RLE &amp; Huffman Coding.</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <span>MATA KULIAH: PENGOLAHAN CITRA DIGITAL</span>
+    <span>ENGINE: PURE HTML5 / CSS3 / VANILLA JS</span>
+  </div>
+</section>
+
+<!-- ==================== BAGIAN 1: PENJELASAN KETENTUAN ==================== -->
+<h2><span class="num">01</span> Sebenarnya Aku Harus Bikin Apa? (Penjelasan Santai)</h2>
+
+<p>Berdasarkan <strong>video penjelasan Pak Febi</strong> dan <strong>4 screenshot ketentuan UAS</strong>, kamu diminta membuat <strong>satu paket tugas mandiri</strong> yang menggabungkan seluruh materi praktikum ke dalam <strong>satu aplikasi web</strong> sekaligus membuat <strong>video penjelasan</strong>.</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:24%">Komponen Tugas</th>
+      <th style="width:46%">Yang Harus Ada</th>
+      <th style="width:30%">Status di Proyek Ini</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Aplikasi Web PCD</strong><br/>(Dikerjakan mandiri)</td>
+      <td>Website interaktif dimana user bisa upload gambar, memilih fitur pengolahan citra, melihat hasil &amp; grafik histogram, serta mengunduh hasil.</td>
+      <td><strong>Selesai</strong> di folder <code>UAS_PCD_2517051076</code> (tema hacker dark mode).</td>
+    </tr>
+    <tr>
+      <td><strong>Fitur Wajib</strong><br/>(Screenshot 1)</td>
+      <td>1. Konversi Warna (Grayscale, Biner, HSV, YCbCr)<br/>2. Operasi Piksel (Aritmetika, Logika, Intensitas, Ambang)<br/>3. Histogram (Analisis, Stretching, Matching)<br/>4. Transformasi Geometri (Translasi, Rotasi, Scaling, Flipping)</td>
+      <td><strong>100% tersedia</strong> dan dikerjakan manual per piksel tanpa library citra.</td>
+    </tr>
+    <tr>
+      <td><strong>Fitur Khusus NPM[9]=6</strong><br/>(Screenshot 3)</td>
+      <td><strong>Perbaikan Citra</strong> — pilih &amp; bandingkan 2 metode dari No. 1: Brightness, Contrast, Gamma Correction, Histogram Equalization.</td>
+      <td><strong>100% tersedia</strong> (ke-4 metode ada, bebas dibandingkan 2 sekaligus + MSE, PSNR, Entropy, kurva T(r)).</td>
+    </tr>
+    <tr>
+      <td><strong>Fitur Bonus</strong><br/>(Screenshot 2)</td>
+      <td><strong>Pemampatan Citra</strong> — bandingkan Lossy (JPEG, DCT, Quantization) vs Lossless (RLE &amp; Huffman Coding).</td>
+      <td><strong>100% tersedia</strong> (DCT 8×8 nyata, tabel kuantisasi JPEG, pohon Huffman biner nyata &amp; stream RLE).</td>
+    </tr>
+    <tr>
+      <td><strong>Video Penjelasan Mandiri</strong><br/>(Pesan Pak Febi di video)</td>
+      <td>Wajib menjelaskan: <strong>(a) Dasar teori &amp; rumus</strong>, <strong>(b) Flowchart / alur algoritma</strong> (disarankan pakai <em>Flowgorithm</em> agar bisa disimulasikan per langkah), <strong>(c) Demo aplikasi web</strong>, dan <strong>(d) Analisis perbandingan</strong>.</td>
+      <td><strong>Siap pakai!</strong> Diagram flowchart + teks narasi lengkap ada di Bagian 3–6 PDF ini.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-amber">
+  <strong>4 Hal yang Wajib Dikumpulkan di Google Form (Screenshot 4):</strong>
+  <ol style="margin:4px 0 0">
+    <li><strong>Tautan Web:</strong> Link website online (paling mudah &amp; gratis pakai <strong>GitHub Pages</strong> — panduannya ada di Bagian 7).</li>
+    <li><strong>Tautan Kode Program:</strong> Link repository GitHub atau folder Google Drive berisi seluruh file di <code>UAS_PCD_2517051076</code>.</li>
+    <li><strong>Tautan Video:</strong> Link YouTube (Unlisted/Public) atau Google Drive video penjelasan kamu.</li>
+    <li><strong>Tanggal Video Diunggah:</strong> Pilih tanggal saat kamu selesai upload video.</li>
+  </ol>
+</div>
+
+<div class="callout">
+  <strong>Catatan Penting dari Video Dosen:</strong> Di awal video Pak Febi sempat menyebut aplikasi boleh tim atau mandiri, tetapi di ketentuan tertulis (Screenshot 1) ditegaskan <strong>"Dikerjakan secara mandiri"</strong>. Oleh karena itu, mengikuti ketentuan tertulis (dikerjakan mandiri) adalah pilihan paling aman.
+</div>
+
+<!-- ==================== BAGIAN 2: ARSITEKTUR ==================== -->
+<h2><span class="num">02</span> Arsitektur &amp; Struktur Aplikasi Web</h2>
+
+<p>Aplikasi <strong>CYPHER::VISION</strong> dibangun dengan <strong>HTML5, CSS3, dan Vanilla JavaScript</strong> menggunakan API <code>HTML5 Canvas (ImageData)</code>. Semua rumus dihitung manual menggunakan perulangan array piksel <code>[R, G, B, A]</code> — tanpa <code>ctx.filter</code>, tanpa CSS filter, dan tanpa OpenCV.js — sehingga sangat kuat untuk dinilai secara akademis.</p>
+
+<table class="data">
+  <thead>
+    <tr><th style="width:26%">File / Folder</th><th>Peran &amp; Isi Utama</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>index.html</code></td><td>Antarmuka utama Single Page App (topbar, sidebar modul, preset gambar, panel kontrol dinamis, viewport perbandingan, &amp; kotak teori).</td></tr>
+    <tr><td><code>css/style.css</code></td><td>Tema dark mode bergaya hacker/cyber terminal (<code>#050a08</code>, neon green <code>#00ff88</code>, cyan <code>#00d9ff</code>, amber <code>#ffbe0b</code>, font monospace tajam).</td></tr>
+    <tr><td><code>js/utils.js</code></td><td>Fungsi bantu <code>ImageData</code>, rumus BT.601, histogram, statistik (Mean, Std Dev, Entropy), MSE/PSNR, LUT, dan penggambaran grafik.</td></tr>
+    <tr><td><code>js/color.js</code></td><td>Modul 01: Konversi Warna (Grayscale Average/Luminance, Biner, HSV, YCbCr).</td></tr>
+    <tr><td><code>js/pixel.js</code></td><td>Modul 02: Aritmetika, Logika bitwise/biner, Intensitas, Global Thresholding (Manual/Otsu) &amp; Adaptive Thresholding (Integral Image).</td></tr>
+    <tr><td><code>js/histogram.js</code></td><td>Modul 03: Histogram Stretching &amp; Histogram Matching (Specification) dengan CDF.</td></tr>
+    <tr><td><code>js/geometry.js</code></td><td>Modul 04: Transformasi Geometri matriks homogen 3×3 + <em>inverse mapping</em> (Nearest &amp; Bilinear).</td></tr>
+    <tr><td><code>js/enhancement.js</code></td><td>Modul 05 (NPM[9]=6): Perbaikan Intensitas (Brightness, Contrast, Gamma, Histogram Equalization) + perbandingan side-by-side &amp; kurva <code>s=T(r)</code>.</td></tr>
+    <tr><td><code>js/compression.js</code></td><td>Modul 06 (Bonus): Pipeline JPEG (DCT 8×8 + Quantization + IDCT) vs Lossless (RLE &amp; Huffman Coding).</td></tr>
+    <tr><td><code>js/theory.js</code> &amp; <code>main.js</code></td><td>Data rumus/langkah demo langsung di UI serta controller event, upload, download, dan reset.</td></tr>
+    <tr><td><code>assets/*.png</code></td><td>6 gambar contoh bawaan (Minim Cahaya, Pemandangan, Potret Wajah, Logo, Hewan, Objek Ramai) + fallback pola sintetis anti-CORS.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== BAGIAN 3: FITUR WAJIB ==================== -->
+<h2 class="page-break"><span class="num">03</span> Teori, Rumus &amp; Flowchart Fitur Wajib (Modul 01–04)</h2>
+
+<h3>3.1 Modul 01 — Konversi Warna</h3>
+<p>Konversi warna mengubah representasi tiap piksel dari ruang warna <strong>RGB</strong> (Red, Green, Blue) ke model warna lain yang lebih sesuai untuk analisis tertentu. Metode <em>Luminance BT.601</em> memberi bobot paling besar pada hijau karena mata manusia paling peka terhadap cahaya hijau.</p>
+<div class="formula">Grayscale (Average)  : I = (R + G + B) / 3
+Grayscale (BT.601)   : Y = 0.299·R + 0.587·G + 0.114·B
+Biner (Threshold T)  : B = 255 jika Y ≥ T, selain itu 0
+HSV                  : Cmax = max(R',G',B'), Δ = Cmax - Cmin, S = Δ/Cmax, V = Cmax
+YCbCr (ITU-R BT.601) : Cb = 128 - 0.1687·R - 0.3313·G + 0.5·B
+                       Cr = 128 + 0.5·R    - 0.4187·G - 0.0813·B</div>
+
+<div class="flow-wrap">
+  <svg width="100%" height="62" viewBox="0 0 680 62">
+    <defs><marker id="arr1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#059669"/></marker></defs>
+    <rect x="6" y="14" width="76" height="34" rx="17" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+    <text x="44" y="34" font-size="9" text-anchor="middle" font-family="Segoe UI" font-weight="600">Mulai</text>
+    <line x1="82" y1="31" x2="104" y2="31" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <polygon points="116,14 218,14 206,48 104,48" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="161" y="29" font-size="8.2" text-anchor="middle" font-family="Segoe UI">Input Citra RGB</text>
+    <text x="161" y="40" font-size="7.6" text-anchor="middle" font-family="Consolas">Mode &amp; T</text>
+    <line x1="212" y1="31" x2="236" y2="31" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <rect x="236" y="14" width="128" height="34" rx="4" fill="#fff7ed" stroke="#d97706" stroke-width="1.4"/>
+    <text x="300" y="29" font-size="8.2" text-anchor="middle" font-family="Segoe UI">Loop i = 0..N-1 piksel</text>
+    <text x="300" y="40" font-size="7.5" text-anchor="middle" font-family="Consolas">Ambil R, G, B</text>
+    <line x1="364" y1="31" x2="388" y2="31" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <rect x="388" y="14" width="150" height="34" rx="4" fill="#f0fdf4" stroke="#059669" stroke-width="1.4"/>
+    <text x="463" y="29" font-size="8.2" text-anchor="middle" font-family="Segoe UI">Hitung Rumus Model</text>
+    <text x="463" y="40" font-size="7.5" text-anchor="middle" font-family="Consolas">Clamp [0..255]</text>
+    <line x1="538" y1="31" x2="562" y2="31" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <rect x="562" y="14" width="108" height="34" rx="17" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+    <text x="616" y="29" font-size="8.2" text-anchor="middle" font-family="Segoe UI" font-weight="600">Tampilkan Citra</text>
+    <text x="616" y="40" font-size="7.5" text-anchor="middle" font-family="Segoe UI">&amp; Selesai</text>
+  </svg>
+  <div class="flow-cap">Flowchart 3.1 — Alur Konversi Warna (bisa dibuat ulang persis di Flowgorithm dengan blok Declare → Input → For → Assign → Output).</div>
+</div>
+
+<h3>3.2 Modul 02 — Operasi Piksel</h3>
+<ul>
+  <li><strong>Aritmetika:</strong> Menggabungkan dua citra <code>A</code> dan <code>B</code> secara piksel demi piksel (penjumlahan untuk <em>blending</em>, pengurangan untuk deteksi perubahan, perkalian untuk <em>masking</em>, pembagian untuk koreksi pencahayaan).</li>
+  <li><strong>Logika:</strong> Operasi gerbang bit <code>AND, OR, NOT, XOR</code> untuk memotong/menggabungkan area objek biner (atau bitwise 8-bit).</li>
+  <li><strong>Intensitas:</strong> Mengubah terang (<code>r + b</code>), kontras linear (<code>128 + α(r-128)</code>), dan negatif citra (<code>255 - r</code>).</li>
+  <li><strong>Operasi Ambang:</strong> <em>Global Thresholding</em> memakai satu nilai <code>T</code> untuk seluruh gambar (mendukung <strong>Otsu</strong> otomatis yang memaksimalkan variansi antar-kelas <code>σ²B</code>). <em>Adaptive Thresholding</em> menghitung ambang lokal per blok menggunakan <strong>Integral Image</strong> sehingga rata-rata blok berjalan cepat O(1) per piksel — cocok untuk foto dengan pencahayaan tidak merata.</li>
+</ul>
+<div class="formula">Global Thr (Otsu)  : Pilih T yang memaksimalkan σ²B(T) = wB(T)·wF(T)·[mB(T) - mF(T)]²
+Adaptive Thr (Mean): T(x,y) = mean_lokal(blok B×B di sekitar x,y) - C</div>
+
+<h3>3.3 Modul 03 — Histogram Citra &amp; Pengolahan</h3>
+<p>Histogram menampilkan distribusi jumlah kemunculan setiap tingkat intensitas <code>0–255</code>. Dari histogram kita dapat menghitung <strong>histogram normalisasi</strong> (probabilitas <code>p(rₖ)</code>) dan <strong>CDF</strong> (distribusi kumulatif).</p>
+<div class="formula">Normalisasi : p(rₖ) = nₖ / (W × H)          |   CDF(rₖ) = Σ p(rⱼ) untuk j=0..k
+Stretching  : s = 255 × (r - r_min) / (r_max - r_min)
+Matching    : Untuk setiap r, cari z yang meminimalkan | CDF_target(z) - CDF_src(r) |</div>
+
+<div class="flow-wrap">
+  <svg width="100%" height="62" viewBox="0 0 680 62">
+    <rect x="6" y="14" width="68" height="34" rx="17" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+    <text x="40" y="34" font-size="8.6" text-anchor="middle" font-family="Segoe UI" font-weight="600">Mulai</text>
+    <line x1="74" y1="31" x2="96" y2="31" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <rect x="96" y="14" width="120" height="34" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="156" y="29" font-size="8.1" text-anchor="middle" font-family="Segoe UI">Hitung Histogram[0..255]</text>
+    <text x="156" y="40" font-size="7.4" text-anchor="middle" font-family="Consolas">Gray, R, G, B</text>
+    <line x1="216" y1="31" x2="238" y2="31" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <rect x="238" y="14" width="128" height="34" rx="4" fill="#fff7ed" stroke="#d97706" stroke-width="1.4"/>
+    <text x="302" y="29" font-size="8.1" text-anchor="middle" font-family="Segoe UI">Normalisasi &amp; CDF</text>
+    <text x="302" y="40" font-size="7.4" text-anchor="middle" font-family="Consolas">p(k) = h[k] / N</text>
+    <line x1="366" y1="31" x2="388" y2="31" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <rect x="388" y="14" width="150" height="34" rx="4" fill="#f0fdf4" stroke="#059669" stroke-width="1.4"/>
+    <text x="463" y="29" font-size="8.1" text-anchor="middle" font-family="Segoe UI">Bangun LUT[0..255]</text>
+    <text x="463" y="40" font-size="7.4" text-anchor="middle" font-family="Consolas">Stretch / Match CDF</text>
+    <line x1="538" y1="31" x2="560" y2="31" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <rect x="560" y="14" width="112" height="34" rx="17" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+    <text x="616" y="29" font-size="8.1" text-anchor="middle" font-family="Segoe UI" font-weight="600">Petakan Ulang</text>
+    <text x="616" y="40" font-size="7.4" text-anchor="middle" font-family="Segoe UI">&amp; Plot Grafik</text>
+  </svg>
+  <div class="flow-cap">Flowchart 3.2 — Alur Analisis &amp; Pengolahan Histogram (Stretching &amp; Matching).</div>
+</div>
+
+<h3>3.4 Modul 04 — Transformasi Geometri</h3>
+<p>Semua transformasi (Translasi, Rotasi, Scaling, Flipping) dinyatakan sebagai <strong>matriks homogen 3×3</strong>. Agar tidak timbul lubang piksel hitam (<em>holes</em>) pada hasil rotasi atau perbesaran, aplikasi memakai <strong>inverse mapping</strong>: setiap koordinat hasil <code>(xₜ, yₜ)</code> dikalikan <code>M⁻¹</code> untuk mencari koordinat sumber <code>(xₛ, yₛ)</code>, lalu warnanya diinterpolasi secara <em>Nearest-Neighbor</em> atau <em>Bilinear</em>.</p>
+<div class="formula">Translasi : [1  0  Tx;  0  1  Ty;  0  0  1]       Scaling  : [Sx  0  0;  0  Sy  0;  0  0  1]
+Rotasi    : [cosθ -sinθ 0; sinθ cosθ 0; 0 0 1]    Flipping : [Fx  0  0;  0  Fy  0;  0  0  1] (Fx,Fy ∈ {±1})
+Inverse   : [xₛ, yₛ, 1]ᵀ = M⁻¹ · [xₜ, yₜ, 1]ᵀ   (untuk Rotasi/Scale/Flip diputar terhadap titik pusat citra)</div>
+
+<!-- ==================== BAGIAN 4: KHUSUS NPM[9]=6 ==================== -->
+<h2 class="page-break"><span class="num">04</span> Khusus NPM[9] = 6: Perbaikan Citra (Perbaikan Intensitas)</h2>
+
+<p>Dari NPM <strong><code>2517051076</code></strong>, digit indeks ke-9 (mulai dari 0) adalah <strong><code>6</code></strong>, sehingga tugas khusus yang wajib diperdalam adalah <strong>Perbaikan Citra</strong> — di proyek ini dipilih <strong>Kategori 1: Perbaikan Intensitas</strong> dengan fitur perbandingan 2 metode sekaligus secara berdampingan (default: <strong>Gamma Correction vs Histogram Equalization</strong>).</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:22%">Metode</th>
+      <th style="width:30%">Rumus LUT s = T(r)</th>
+      <th style="width:24%">Kelebihan Utama</th>
+      <th style="width:24%">Keterbatasan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Brightness Adjustment</strong></td>
+      <td><code>s = clip(r + b)</code></td>
+      <td>Sangat sederhana &amp; cepat; cocok menggeser eksposur ringan.</td>
+      <td>Tidak memperluas kontras; rawan <em>clipping</em> (putih/hitam habis).</td>
+    </tr>
+    <tr>
+      <td><strong>Contrast Adjustment</strong></td>
+      <td><code>s = clip(α·(r - 128) + 128)</code></td>
+      <td>Mempertajam beda gelap-terang secara linear &amp; intuitif.</td>
+      <td>Puncak ekstrim cepat jenuh bila nilai α terlalu besar.</td>
+    </tr>
+    <tr>
+      <td><strong>Gamma Correction</strong></td>
+      <td><code>s = clip(255·(r / 255)^γ)</code></td>
+      <td>Non-linear &amp; halus; <code>γ &lt; 1</code> menerangkan bayangan tanpa membakar area terang!</td>
+      <td>Perlu menentukan parameter γ manual sesuai citra.</td>
+    </tr>
+    <tr>
+      <td><strong>Histogram Equalization</strong></td>
+      <td><code>s = clip(255·(CDF(r)-CDF_min)/(1-CDF_min))</code></td>
+      <td>Sepenuhnya otomatis; meratakan histogram sehingga kontras global maksimal.</td>
+      <td>Bisa memperkuat noise pada latar datar atau terlihat terlalu kontras (<em>over-enhanced</em>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Flowchart Perbandingan Gamma Correction vs Histogram Equalization (Siap Flowgorithm!)</h3>
+<div class="flow-wrap">
+  <svg width="100%" height="215" viewBox="0 0 680 215">
+    <!-- Start -->
+    <rect x="275" y="6" width="130" height="28" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.6"/>
+    <text x="340" y="23" font-size="9" text-anchor="middle" font-family="Segoe UI" font-weight="700">Mulai</text>
+    <line x1="340" y1="34" x2="340" y2="50" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <!-- Input -->
+    <polygon points="225,50 470,50 455,78 210,78" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="340" y="67" font-size="8.6" text-anchor="middle" font-family="Segoe UI">Input Citra → Konversi Grayscale (BT.601), Input γ</text>
+    <!-- Split -->
+    <line x1="340" y1="78" x2="340" y2="92" stroke="#059669" stroke-width="1.4"/>
+    <line x1="165" y1="92" x2="515" y2="92" stroke="#059669" stroke-width="1.4"/>
+    <line x1="165" y1="92" x2="165" y2="108" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <line x1="515" y1="92" x2="515" y2="108" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <!-- Branch A: Gamma -->
+    <rect x="40" y="108" width="250" height="38" rx="4" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+    <text x="165" y="123" font-size="8.5" text-anchor="middle" font-family="Segoe UI" font-weight="700" fill="#065f46">CABANG A: GAMMA CORRECTION</text>
+    <text x="165" y="137" font-size="7.8" text-anchor="middle" font-family="Consolas">LUT_A[k] = round(255 * (k/255)^γ)</text>
+    <!-- Branch B: HE -->
+    <rect x="390" y="108" width="250" height="38" rx="4" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="515" y="123" font-size="8.5" text-anchor="middle" font-family="Segoe UI" font-weight="700" fill="#155e75">CABANG B: HISTOGRAM EQUALIZATION</text>
+    <text x="515" y="137" font-size="7.8" text-anchor="middle" font-family="Consolas">Hitung hist→CDF→LUT_B[k] ternormalisasi</text>
+    <!-- Merge -->
+    <line x1="165" y1="146" x2="165" y2="160" stroke="#059669" stroke-width="1.4"/>
+    <line x1="515" y1="146" x2="515" y2="160" stroke="#059669" stroke-width="1.4"/>
+    <line x1="165" y1="160" x2="515" y2="160" stroke="#059669" stroke-width="1.4"/>
+    <line x1="340" y1="160" x2="340" y2="173" stroke="#059669" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <!-- Metrics & End -->
+    <rect x="135" y="173" width="410" height="34" rx="17" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="340" y="188" font-size="8.4" text-anchor="middle" font-family="Segoe UI" font-weight="700" fill="#92400e">Terapkan LUT_A &amp; LUT_B → Hitung Mean, Std Dev, Entropy, MSE, PSNR</text>
+    <text x="340" y="200" font-size="7.6" text-anchor="middle" font-family="Segoe UI" fill="#78350f">Tampilkan Citra Side-by-Side, Histogram, Kurva s=T(r) → Selesai</text>
+  </svg>
+  <div class="flow-cap">Flowchart 4.1 — Alur Perbandingan Metode Perbaikan Intensitas (NPM[9]=6). Saat di Flowgorithm, buat array contoh kecil <code>piksel[8]</code> agar simulasi langkah terlihat jelas!</div>
+</div>
+
+<div class="callout callout-cyan">
+  <strong>Cara Membaca Metrik Perbandingan (Bahan Analisis Saat Video):</strong>
+  <ul style="margin:4px 0 0">
+    <li><strong>Mean:</strong> Rata-rata kecerahan citra (0 = hitam pekat, 255 = putih). Pada foto <em>Minim Cahaya</em>, Mean awalnya rendah dan akan naik setelah perbaikan.</li>
+    <li><strong>Std Dev (Simpangan Baku):</strong> Mengukur tingkat kontras. Semakin tinggi Std Dev, semakin lebar sebaran gelap–terang pada citra.</li>
+    <li><strong>Entropy (bit/piksel):</strong> Mengukur kekayaan informasi/detail. Semakin tinggi (mendekati 8), semakin beragam tingkat intensitas yang tampil.</li>
+    <li><strong>MSE &amp; PSNR (dB):</strong> Mengukur seberapa jauh perubahan piksel hasil dari citra asli (MSE kecil / PSNR tinggi berarti perubahan halus).</li>
+  </ul>
+</div>
+
+<!-- ==================== BAGIAN 5: BONUS PEMAMPATAN CITRA ==================== -->
+<h2><span class="num">05</span> Fitur Bonus: Pemampatan Citra (Lossy vs Lossless)</h2>
+
+<p>Pemampatan citra (<em>image compression</em>) bertujuan memperkecil ukuran penyimpanan/transmisi dengan membuang redundansi data. Proyek ini mengimplementasikan dan membandingkan secara langsung <strong>dua paradigma utama</strong>:</p>
+
+<div class="two-col">
+  <div class="callout callout-amber">
+    <strong>1. Metode LOSSY — JPEG (DCT + Quantization)</strong>
+    <p style="margin-top:3px;font-size:8.7pt">Data frekuensi tinggi yang kurang terlihat mata manusia <em>dibuang</em> sehingga file jauh lebih kecil, tetapi citra rekonstruksi tidak 100% identik dengan aslinya (<code>MSE &gt; 0</code>). Semakin kecil nilai kualitas <code>Q</code>, semakin besar pembagi matriks kuantisasi → semakin banyak koefisien jadi <strong>0</strong> → file makin kecil, namun muncul artefak kotak 8×8 (<em>blocking artifact</em>).</p>
+  </div>
+  <div class="callout callout-cyan">
+    <strong>2. Metode LOSSLESS — RLE &amp; Huffman Coding</strong>
+    <p style="margin-top:3px;font-size:8.7pt"><strong>Tidak ada informasi yang hilang</strong> (<code>MSE = 0, PSNR = ∞</code>). <strong>RLE</strong> meringkas deret nilai piksel yang sama berurutan menjadi pasangan <code>(jumlah, nilai)</code>. <strong>Huffman Coding</strong> membangun pohon biner berdasarkan frekuensi kemunculan simbol: piksel yang sering muncul diberi kode biner pendek, yang jarang muncul diberi kode panjang.</p>
+  </div>
+</div>
+
+<div class="flow-wrap">
+  <svg width="100%" height="118" viewBox="0 0 680 118">
+    <!-- Row 1: JPEG -->
+    <text x="10" y="20" font-size="8.2" font-family="Consolas" font-weight="700" fill="#92400e">LOSSY (JPEG):</text>
+    <rect x="98" y="6" width="90" height="28" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+    <text x="143" y="23" font-size="7.9" text-anchor="middle" font-family="Segoe UI">Blok 8×8 &amp; -128</text>
+    <line x1="188" y1="20" x2="206" y2="20" stroke="#059669" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <rect x="206" y="6" width="90" height="28" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+    <text x="251" y="23" font-size="7.9" text-anchor="middle" font-family="Segoe UI">2D DCT</text>
+    <line x1="296" y1="20" x2="314" y2="20" stroke="#059669" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <rect x="314" y="6" width="112" height="28" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="370" y="19" font-size="7.8" text-anchor="middle" font-family="Segoe UI" font-weight="700">Quantization (÷Q)</text>
+    <text x="370" y="29" font-size="6.9" text-anchor="middle" font-family="Segoe UI" fill="#991b1b">tahap hilang data</text>
+    <line x1="426" y1="20" x2="444" y2="20" stroke="#059669" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <rect x="444" y="6" width="102" height="28" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+    <text x="495" y="23" font-size="7.9" text-anchor="middle" font-family="Segoe UI">Zig-Zag &amp; Est. Bit</text>
+    <line x1="546" y1="20" x2="564" y2="20" stroke="#059669" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <rect x="564" y="6" width="106" height="28" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+    <text x="617" y="23" font-size="7.9" text-anchor="middle" font-family="Segoe UI" font-weight="700">IDCT +128 (PSNR)</text>
+
+    <!-- Row 2: Lossless -->
+    <text x="10" y="76" font-size="8.2" font-family="Consolas" font-weight="700" fill="#155e75">LOSSLESS:</text>
+    <rect x="98" y="48" width="110" height="26" rx="4" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+    <text x="153" y="64" font-size="7.9" text-anchor="middle" font-family="Segoe UI">Stream Byte Grayscale</text>
+    <line x1="208" y1="61" x2="232" y2="54" stroke="#0891b2" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <line x1="208" y1="61" x2="232" y2="88" stroke="#0891b2" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <rect x="232" y="41" width="212" height="26" rx="4" fill="#f0fdf4" stroke="#059669" stroke-width="1.3"/>
+    <text x="338" y="57" font-size="7.8" text-anchor="middle" font-family="Segoe UI"><tspan font-weight="700">RLE:</tspan> Kelompokkan run sama → (jumlah, nilai)</text>
+    <rect x="232" y="75" width="212" height="26" rx="4" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+    <text x="338" y="91" font-size="7.8" text-anchor="middle" font-family="Segoe UI"><tspan font-weight="700">Huffman:</tspan> Frekuensi → Pohon Biner → Kode</text>
+    <line x1="444" y1="54" x2="478" y2="70" stroke="#059669" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <line x1="444" y1="88" x2="478" y2="73" stroke="#059669" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <rect x="478" y="56" width="192" height="30" rx="15" fill="#dcfce7" stroke="#059669" stroke-width="1.4"/>
+    <text x="574" y="74" font-size="8" text-anchor="middle" font-family="Segoe UI" font-weight="700">Verifikasi MSE = 0 • PSNR = ∞</text>
+  </svg>
+  <div class="flow-cap">Flowchart 5.1 — Perbandingan Pipeline Lossy (JPEG DCT+Quantization) vs Lossless (RLE &amp; Huffman Coding).</div>
+</div>
+
+<div class="callout">
+  <strong>Fakta Penting untuk Dianalisis Saat Demo:</strong> Pada foto alami (<em>Grayscale Asli 8-bit</em>), ukuran hasil <strong>RLE biasanya justru membesar</strong> dibanding file mentah! Mengapa? Karena piksel foto alami hampir selalu sedikit berbeda dari tetangganya, sehingga 1 piksel berubah menjadi 2 byte <code>(1, nilai)</code>. Namun saat input diubah ke <strong>Citra Biner (0 / 255)</strong> pada aplikasi, RLE langsung menghemat ukuran secara drastis! Sebaliknya, <strong>Huffman Coding</strong> tetap mampu menghemat ukuran foto alami karena mendekati batas <em>Entropi Shannon</em>.
+</div>
+
+<!-- ==================== BAGIAN 6: NASKAH NARASI VIDEO ==================== -->
+<h2 class="page-break"><span class="num">06</span> Teks Narasi Video Penjelasan (Siap Baca!)</h2>
+
+<p>Total durasi rekomendasi: <strong>± 11–13 menit</strong>. Santai saja, baca dengan tempo jelas sambil mengikuti petunjuk kotak kuning <strong>[Layar: ...]</strong>. Pastikan wajah atau suara terdengar jelas.</p>
+
+<div class="script-seg">
+  <div class="script-head">
+    <span class="script-title">SEGMEN 1 — Pembukaan &amp; Identitas</span>
+    <span class="script-time">00:00 – 00:45</span>
+  </div>
+  <div class="stage">[Layar: Tampilkan halaman awal aplikasi CYPHER::VISION di browser.]</div>
+  <p class="script-text">"Assalamualaikum warahmatullahi wabarakatuh, halo semuanya. Perkenalkan saya <strong>Saffanah Azzahra</strong> dengan NPM <strong>2517051076</strong>. Pada video ini saya akan menjelaskan dan mendemokan proyek UAS mata kuliah Pengolahan Citra Digital yang saya beri nama <strong>CYPHER::VISION</strong>. Aplikasi ini berbasis web menggunakan HTML5, CSS, dan Vanilla JavaScript dengan HTML5 Canvas — seluruh algoritma pengolahan piksel ditulis secara manual menggunakan array <code>ImageData</code> tanpa library pengolahan citra seperti OpenCV atau <code>ctx.filter</code>. Karena digit ke-9 NPM saya adalah <strong>6</strong>, maka materi khusus yang saya bahas dan bandingkan adalah <strong>Perbaikan Citra</strong>, tepatnya kategori <strong>Perbaikan Intensitas</strong>. Selain itu, saya juga menambahkan fitur bonus yaitu <strong>Pemampatan Citra</strong> yang membandingkan metode Lossy dan Lossless."</p>
+</div>
+
+<div class="script-seg">
+  <div class="script-head">
+    <span class="script-title">SEGMEN 2 — Gambaran Umum Antarmuka</span>
+    <span class="script-time">00:45 – 01:25</span>
+  </div>
+  <div class="stage">[Layar: Tunjukkan sidebar kiri, tombol Upload Citra, Sample Presets, panel Citra Info, dan tombol Unduh Hasil.]</div>
+  <p class="script-text">"Di sebelah kiri terdapat navigasi enam modul utama sesuai ketentuan tugas: mulai dari Konversi Warna, Operasi Piksel, Histogram Citra, Transformasi Geometri, Perbaikan Citra khusus NPM 6, hingga Bonus Pemampatan Citra. Di bawahnya tersedia tombol gambar contoh bawaan seperti <em>Minim Cahaya</em>, <em>Pemandangan</em>, dan <em>Logo</em>, serta pengguna bisa mengunggah gambar sendiri lewat tombol Upload Citra dan mengunduh hasilnya. Di bagian paling bawah selalu tampil panel dokumentasi rumus dan alur algoritma sebagai referensi cepat."</p>
+</div>
+
+<div class="script-seg">
+  <div class="script-head">
+    <span class="script-title">SEGMEN 3 — Modul 01: Konversi Warna</span>
+    <span class="script-time">01:25 – 02:55</span>
+  </div>
+  <div class="stage">[Layar: Klik Modul 01 → coba Grayscale BT.601 → Average → Biner (geser slider T) → HSV (pilih H/S/V) → YCbCr (pilih Y/Cb/Cr).]</div>
+  <p class="script-text">"Masuk ke modul pertama yaitu <strong>Konversi Warna</strong>. Secara teori, tiap piksel disimpan dalam nilai Merah, Hijau, dan Biru dari 0 sampai 255. Alurnya: kita baca tiap piksel dalam perulangan, hitung nilai warna baru sesuai rumus, lakukan clamping ke rentang 0 sampai 255, lalu tampilkan kembali ke kanvas. Pertama, <strong>Grayscale Average</strong> menghitung rata-rata R, G, dan B. Sedangkan <strong>Luminance BT.601</strong> memakai bobot 0,299 R + 0,587 G + 0,114 B karena mata manusia paling sensitif terhadap cahaya hijau. Selanjutnya <strong>RGB ke Biner</strong> membandingkan nilai keabuan dengan ambang T — jika lebih besar atau sama dengan T jadi putih 255, jika kurang jadi hitam 0. Berikutnya <strong>HSV</strong> memisahkan warna ke Hue (derajat warna), Saturation (kepekatan), dan Value (kecerahan). Terakhir <strong>YCbCr</strong> memisahkan komponen kecerahan Y dari selisih warna biru Cb dan merah Cr, yang banyak dipakai pada kompresi video dan JPEG."</p>
+</div>
+
+<div class="script-seg">
+  <div class="script-head">
+    <span class="script-title">SEGMEN 4 — Modul 02: Operasi Piksel</span>
+    <span class="script-time">02:55 – 04:45</span>
+  </div>
+  <div class="stage">[Layar: Klik Modul 02 → demo Aritmetika (Add/Sub/Mul/Div) → Logika (AND/OR/NOT/XOR) → Intensitas (Brightness/Contrast/Negative) → Operasi Ambang (Global Otsu vs Adaptive).]</div>
+  <p class="script-text">"Modul kedua adalah <strong>Operasi Piksel</strong> yang terbagi menjadi empat bagian. Pertama, <strong>Operasi Aritmetika</strong> menggabungkan dua citra A dan B — penjumlahan untuk mencampurkan citra, pengurangan untuk melihat perbedaan, perkalian untuk masking, dan pembagian untuk normalisasi cahaya. Kedua, <strong>Operasi Logika</strong> AND, OR, NOT, dan XOR yang bekerja secara biner atau bitwise 8-bit; misalnya AND dengan mask lingkaran hanya mempertahankan objek di dalam area putih. Ketiga, <strong>Operasi Intensitas</strong> meliputi Brightness dengan menambah offset, Contrast dengan mengalikan jarak piksel dari titik tengah 128, dan Image Negative yaitu 255 dikurangi nilai piksel. Keempat, <strong>Operasi Ambang</strong>: pada Global Thresholding kita bisa memakai nilai T manual atau otomatis <strong>Otsu</strong> yang mencari ambang optimal dengan memaksimalkan variansi antar-kelas. Sedangkan pada <strong>Adaptive Thresholding</strong>, nilai ambang dihitung berbeda untuk tiap area menggunakan rata-rata lokal dikurangi konstanta C — dan di kode saya mempercepatnya memakai <em>Integral Image</em>. Ini sangat efektif untuk foto yang pencahayaannya tidak merata."</p>
+</div>
+
+<div class="script-seg">
+  <div class="script-head">
+    <span class="script-title">SEGMEN 5 — Modul 03: Histogram Citra</span>
+    <span class="script-time">04:45 – 06:05</span>
+  </div>
+  <div class="stage">[Layar: Klik Modul 03 → tunjukkan tab mini GRAY, RGB, NORM+CDF → pilih Stretching → pilih Matching (Gaussian / Bimodal).]</div>
+  <p class="script-text">"Modul ketiga adalah <strong>Histogram Citra</strong>. Histogram memetakan berapa banyak piksel pada setiap intensitas dari 0 sampai 255. Di bagian analisis kita bisa melihat histogram <strong>Grayscale</strong>, histogram <strong>RGB</strong> untuk tiga kanal warna, dan histogram <strong>Normalisasi</strong> lengkap dengan garis kuning <strong>CDF</strong> atau fungsi distribusi kumulatif. Untuk metode pengolahannya ada dua: pertama, <strong>Histogram Stretching</strong> yang merentangkan nilai intensitas dari rentang sempit [r_min, r_max] ke rentang penuh [0, 255] secara linear agar kontras meningkat. Kedua, <strong>Histogram Matching</strong> atau Specification yang mencocokkan bentuk CDF citra sumber ke CDF distribusi target tertentu — misalnya Gaussian, Bimodal, atau dari citra referensi yang kita upload — menggunakan Look-Up Table."</p>
+</div>
+
+<div class="script-seg">
+  <div class="script-head">
+    <span class="script-title">SEGMEN 6 — Modul 04: Transformasi Geometri</span>
+    <span class="script-time">06:05 – 07:15</span>
+  </div>
+  <div class="stage">[Layar: Klik Modul 04 → coba Translasi, Rotasi (geser sudut), Scaling, Flipping; tunjukkan matriks M dan M⁻¹ di bawah kanvas.]</div>
+  <p class="script-text">"Modul keempat adalah <strong>Transformasi Geometri</strong> yang mencakup Translasi, Rotasi, Scaling, dan Flipping. Semua transformasi ini dihitung dengan <strong>matriks homogen 3×3</strong> yang bisa kita lihat langsung di bawah kanvas. Agar tidak muncul lubang piksel kosong akibat pembulatan koordinat, aplikasi menggunakan <strong>inverse mapping</strong>: kita iterasi setiap piksel tujuan lalu mengalikannya dengan matriks invers M⁻¹ untuk mencari posisinya di citra asli. Pengguna juga dapat membandingkan interpolasi <em>Nearest-Neighbor</em> yang cepat dengan <em>Bilinear</em> yang hasilnya jauh lebih halus."</p>
+</div>
+
+<div class="script-seg">
+  <div class="script-head">
+    <span class="script-title">SEGMEN 7 — Modul 05: Perbaikan Citra (Khusus NPM[9] = 6) + Flowgorithm</span>
+    <span class="script-time">07:15 – 09:50</span>
+  </div>
+  <div class="stage">[Layar: Pilih preset "Minim Cahaya" → klik Modul 05 → bandingkan Gamma (γ=0.5) vs Histogram Equalization → tunjukkan kurva s=T(r), histogram, dan metrik. Jika kamu sudah buat flowchart di Flowgorithm, tampilkan simulasi step-by-step di sini!]</div>
+  <p class="script-text">"Sekarang kita masuk ke bagian khusus NPM saya yaitu <strong>NPM[9] = 6: Perbaikan Citra</strong>, dengan fokus kategori <strong>Perbaikan Intensitas</strong>. Di sini tersedia keempat metode — Brightness Adjustment, Contrast Adjustment, Gamma Correction, dan Histogram Equalization — dan kita bisa membandingkan dua metode sekaligus secara berdampingan. Sebagai contoh, saya gunakan citra <em>Minim Cahaya</em> dan bandingkan <strong>Gamma Correction (γ = 0,5)</strong> di panel hijau melawan <strong>Histogram Equalization</strong> di panel cyan. Secara alur algoritma — seperti yang juga bisa kita simulasikan per langkah di flowchart Flowgorithm — citra diubah dulu ke grayscale, lalu pada cabang A kita bentuk LUT Gamma dengan rumus <code>255 × (k/255)^γ</code>, sedangkan pada cabang B kita hitung histogram, bangun CDF kumulatif, lalu normalisasi CDF menjadi LUT Equalization. Terlihat dari hasil dan kurva transfer <code>s = T(r)</code>: Gamma Correction mengangkat area gelap secara halus dan mempertahankan bentuk natural citra. Sementara Histogram Equalization langsung menyebarkan histogram ke seluruh rentang 0 sampai 255 sehingga nilai <em>Std Dev</em> dan <em>Entropy</em> naik tajam, memberikan kontras global maksimal secara otomatis tanpa perlu mengatur parameter manual, meski pada beberapa bagian noise latar juga ikut terlihat."</p>
+</div>
+
+<div class="script-seg">
+  <div class="script-head">
+    <span class="script-title">SEGMEN 8 — Modul 06: Bonus Pemampatan Citra (Lossy vs Lossless)</span>
+    <span class="script-time">09:50 – 12:15</span>
+  </div>
+  <div class="stage">[Layar: Klik Modul 06 → geser Kualitas JPEG dari Q=75 ke Q=10 untuk melihat artefak &amp; persen nol DCT → tunjukkan tabel benchmark, matriks 8×8, tabel Huffman &amp; RLE → ubah mode Lossless ke "Citra Biner".]</div>
+  <p class="script-text">"Terakhir, fitur bonus yaitu <strong>Pemampatan Citra</strong> yang membandingkan metode <strong>Lossy</strong> dan <strong>Lossless</strong>. Pada jalur Lossy yaitu <strong>JPEG</strong>, citra dibagi menjadi blok 8×8 piksel, digeser -128 agar terpusat di nol, ditransformasikan dengan <strong>2D Discrete Cosine Transform (DCT)</strong> ke domain frekuensi, lalu dibagi dengan matriks <strong>Quantization</strong> sesuai kualitas Q. Di tahap kuantisasi inilah frekuensi tinggi yang tidak terlalu penting dibulatkan menjadi nol — seperti terlihat pada inspeksi matriks 8×8 di bawah. Saat kualitas Q diturunkan ke 10, persentase koefisien nol meningkat drastis dan file sangat kecil, tetapi kualitas visual menurun ditandai nilai PSNR yang lebih rendah dan munculnya efek kotak-kotak. Sebaliknya, pada jalur Lossless yaitu <strong>RLE</strong> dan <strong>Huffman Coding</strong>, tidak ada data yang hilang sama sekali — MSE bernilai nol dan PSNR tak hingga. Menariknya, pada foto alami 8-bit, <strong>RLE justru bisa membuat ukuran membesar</strong> karena piksel tetangga jarang sama persis, sehingga satu piksel menjadi dua byte (jumlah, nilai). Namun begitu input kita ganti ke <strong>Citra Biner</strong> yang punya banyak deretan nol atau 255 berurutan, RLE langsung sangat efisien! Sementara itu, <strong>Huffman Coding</strong> tetap mampu mengompresi foto alami karena memberi kode biner pendek untuk intensitas yang paling sering muncul, dengan panjang bit rata-rata yang mendekati batas Entropi Shannon."</p>
+</div>
+
+<div class="script-seg">
+  <div class="script-head">
+    <span class="script-title">SEGMEN 9 — Kesimpulan &amp; Penutup</span>
+    <span class="script-time">12:15 – 12:55</span>
+  </div>
+  <div class="stage">[Layar: Kembali ke tampilan ringkas CYPHER::VISION.]</div>
+  <p class="script-text">"Dari keseluruhan demo dapat disimpulkan bahwa setiap metode pengolahan citra memiliki fungsi dan karakteristik masing-masing. Pada perbaikan intensitas, Gamma Correction lebih unggul untuk peningkatan natural dan terkontrol, sedangkan Histogram Equalization unggul untuk kontras global otomatis. Pada kompresi citra, Lossy JPEG sangat efektif untuk memperkecil ukuran foto alami dengan kompromi kualitas, sementara Lossless RLE cocok untuk citra biner/area seragam dan Huffman efektif menekan redundansi statistik tanpa kehilangan informasi. Sekian penjelasan proyek UAS Pengolahan Citra Digital dari saya. Terima kasih, wassalamualaikum warahmatullahi wabarakatuh."</p>
+</div>
+
+<!-- ==================== BAGIAN 7: DEPLOY & FLOWGORITHM ==================== -->
+<h2><span class="num">07</span> Panduan Praktis: Flowgorithm, Deploy Web &amp; Checklist Submit</h2>
+
+<div class="two-col">
+  <div class="callout">
+    <strong>A. Cara Deploy Gratis ke GitHub Pages (untuk Tautan Web)</strong>
+    <ol style="font-size:8.6pt;margin:4px 0 0">
+      <li>Buat akun/login ke <strong>github.com</strong>.</li>
+      <li>Buat repository baru (contoh: <code>uas-pcd-2517051076</code>), set <strong>Public</strong>.</li>
+      <li>Klik <strong>uploading an existing file</strong> → upload <em>semua isi</em> folder <code>UAS_PCD_2517051076</code> (pastikan <code>index.html</code> berada tepat di halaman utama repo).</li>
+      <li>Masuk <strong>Settings → Pages</strong> → pilih Source <strong>Deploy from a branch</strong>, branch <code>main</code>, folder <code>/ (root)</code> → klik <strong>Save</strong>.</li>
+      <li>Tunggu 1–2 menit. Link web online kamu muncul dan siap ditempel ke Google Form!</li>
+    </ol>
+  </div>
+  <div class="callout callout-cyan">
+    <strong>B. Tips Flowgorithm &amp; Rekaman Video</strong>
+    <ol style="font-size:8.6pt;margin:4px 0 0">
+      <li>Untuk memenuhi saran Pak Febi soal <strong>Flowgorithm</strong>, buat minimal 1–2 file <code>.fprg</code> sederhana memakai array kecil (misal <code>Integer r[5]</code>) untuk <em>Gamma Correction</em> dan <em>Histogram/Grayscale</em>, lalu klik tombol <strong>Step</strong> saat rekaman.</li>
+      <li>Gunakan <strong>OBS Studio</strong> atau perekam layar bawaan Windows (<code>Win + Alt + R</code>) dengan resolusi 1080p atau 720p.</li>
+      <li>Jalankan aplikasi melalui <strong>Live Server</strong> (atau link GitHub Pages) supaya semua gambar preset di <code>assets/</code> termuat sempurna.</li>
+      <li>Upload video ke YouTube (set <strong>Unlisted / Tidak Publik</strong> agar dosen tetap bisa membuka tanpa login) dan catat tanggal unggah untuk Form.</li>
+    </ol>
+  </div>
+</div>
+
+</body>
+</html>

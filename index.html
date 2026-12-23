@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYPHER::VISION // Pengolahan Citra Digital (2517051076)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- TOP TERMINAL BAR -->
+    <header class="topbar">
+        <div class="brand">
+            <span class="prompt">&gt;_</span>
+            <div>
+                <h1 class="brand-title">CYPHER<span class="accent">::</span>VISION</h1>
+                <p class="brand-sub">DIGITAL IMAGE PROCESSING LAB // UAS PCD • NPM 2517051076 • SAFFANAH AZZAHRA</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <div class="status-pill" id="statusPill">
+                <span class="dot"></span>
+                <span id="statusText">SYS::READY</span>
+            </div>
+            <label class="btn btn-primary" for="inputPrimary">
+                <span>[+ UPLOAD CITRA]</span>
+                <input type="file" id="inputPrimary" accept="image/*" hidden />
+            </label>
+            <button class="btn btn-cyan" id="btnDownload" type="button">[↓ UNDUH HASIL]</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-label">// MODUL_OPERASI</div>
+                <nav class="nav-list" id="navList">
+                    <button class="nav-btn active" data-tab="color" type="button">
+                        <span class="nav-idx">01</span>
+                        <span class="nav-name">Konversi Warna</span>
+                    </button>
+                    <button class="nav-btn" data-tab="pixel" type="button">
+                        <span class="nav-idx">02</span>
+                        <span class="nav-name">Operasi Piksel</span>
+                    </button>
+                    <button class="nav-btn" data-tab="histogram" type="button">
+                        <span class="nav-idx">03</span>
+                        <span class="nav-name">Histogram Citra</span>
+                    </button>
+                    <button class="nav-btn" data-tab="geometry" type="button">
+                        <span class="nav-idx">04</span>
+                        <span class="nav-name">Transformasi Geometri</span>
+                    </button>
+                    <button class="nav-btn" data-tab="enhancement" type="button">
+                        <span class="nav-idx">05</span>
+                        <span class="nav-name">Perbaikan Citra</span>
+                        <span class="badge badge-green">NPM:6</span>
+                    </button>
+                    <button class="nav-btn" data-tab="compression" type="button">
+                        <span class="nav-idx">06</span>
+                        <span class="nav-name">Pemampatan Citra</span>
+                        <span class="badge badge-cyan">BONUS</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">// SAMPLE_PRESETS</div>
+                <div class="sample-grid" id="sampleGrid">
+                    <button class="sample-btn active" data-src="assets/minim_cahaya.png" type="button">Minim Cahaya</button>
+                    <button class="sample-btn" data-src="assets/pemandangan.png" type="button">Pemandangan</button>
+                    <button class="sample-btn" data-src="assets/potret_wajah.png" type="button">Potret Wajah</button>
+                    <button class="sample-btn" data-src="assets/logo.png" type="button">Logo</button>
+                    <button class="sample-btn" data-src="assets/hewan.png" type="button">Hewan</button>
+                    <button class="sample-btn" data-src="assets/objek_ramai.png" type="button">Objek Ramai</button>
+                    <button class="sample-btn sample-full" data-src="synthetic" type="button">⚡ Pola Sintetis (No-CORS)</button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">// CITRA_INFO</div>
+                <div class="info-kv" id="sourceInfo">
+                    <div><span>SOURCE</span><strong id="infoName">init</strong></div>
+                    <div><span>DIMENSI</span><strong id="infoDim">-</strong></div>
+                    <div><span>PIKSEL</span><strong id="infoPixels">-</strong></div>
+                    <div><span>ENGINE</span><strong>Canvas 2D</strong></div>
+                </div>
+                <button class="btn btn-ghost btn-block mt-8" id="btnResetGlobal" type="button">[↺ RESET MODUL]</button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div>MODE: 100% Manual ImageData</div>
+                <div>NO ctx.filter • NO OpenCV</div>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="workspace">
+            <!-- MODULE HEADER -->
+            <section class="panel module-header">
+                <div>
+                    <div class="module-kicker" id="modKicker">MODULE_01 // WAJIB</div>
+                    <h2 id="modTitle">KONVERSI WARNA</h2>
+                    <p id="modSubtitle">Transformasi ruang warna RGB ke Grayscale, Biner, HSV, dan YCbCr.</p>
+                </div>
+                <div class="module-time" id="execTime">EXEC: 0 ms</div>
+            </section>
+
+            <!-- DYNAMIC CONTROLS PANEL -->
+            <section class="panel controls-panel" id="controlsPanel"></section>
+
+            <!-- STANDARD VIEWPORT (MODULES 01-04) -->
+            <section id="viewStandard" class="viewport-group">
+                <div class="canvas-grid-2">
+                    <div class="panel canvas-card">
+                        <div class="card-head">
+                            <span>// INPUT_CITRA_ASLI</span>
+                            <span class="tag" id="tagOrig">-</span>
+                        </div>
+                        <div class="canvas-wrap">
+                            <canvas id="canvasOriginal"></canvas>
+                        </div>
+                    </div>
+                    <div class="panel canvas-card accent-card">
+                        <div class="card-head">
+                            <span id="outputLabel">// OUTPUT_PROSES</span>
+                            <span class="tag tag-green" id="tagOut">-</span>
+                        </div>
+                        <div class="canvas-wrap">
+                            <canvas id="canvasOutput"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extra matrix / info output for Geometry & Histogram -->
+                <div class="panel extra-readout hidden" id="extraReadout"></div>
+
+                <!-- Histogram & Stats row -->
+                <div class="analytics-grid">
+                    <div class="panel chart-card">
+                        <div class="card-head">
+                            <span id="histLeftTitle">// HISTOGRAM_ASLI</span>
+                            <div class="mini-tabs" id="histModeTabs">
+                                <button class="mini-tab active" data-hmode="gray" type="button">GRAY</button>
+                                <button class="mini-tab" data-hmode="rgb" type="button">RGB</button>
+                                <button class="mini-tab" data-hmode="norm" type="button">NORM+CDF</button>
+                            </div>
+                        </div>
+                        <canvas id="histCanvasOrig" width="460" height="175" class="chart-canvas"></canvas>
+                    </div>
+                    <div class="panel chart-card">
+                        <div class="card-head">
+                            <span id="histRightTitle">// HISTOGRAM_HASIL</span>
+                            <span class="tag tag-cyan" id="histRightTag">REALTIME</span>
+                        </div>
+                        <canvas id="histCanvasOut" width="460" height="175" class="chart-canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="stats-strip" id="statsStripStandard"></div>
+            </section>
+
+            <!-- ENHANCEMENT COMPARISON VIEWPORT (MODULE 05: NPM[9]=6) -->
+            <section id="viewEnhancement" class="viewport-group hidden">
+                <div class="canvas-grid-3">
+                    <div class="panel canvas-card">
+                        <div class="card-head">
+                            <span>// ASLI (GRAYSCALE)</span>
+                            <span class="tag" id="enhTagBase">-</span>
+                        </div>
+                        <div class="canvas-wrap">
+                            <canvas id="enhCanvasBase"></canvas>
+                        </div>
+                        <canvas id="enhHistBase" width="320" height="130" class="chart-canvas mt-8"></canvas>
+                        <div class="card-stats" id="enhStatsBase"></div>
+                    </div>
+                    <div class="panel canvas-card accent-card">
+                        <div class="card-head">
+                            <span id="enhLabelA">// METODE_A</span>
+                            <span class="tag tag-green">LUT_A</span>
+                        </div>
+                        <div class="canvas-wrap">
+                            <canvas id="enhCanvasA"></canvas>
+                        </div>
+                        <canvas id="enhHistA" width="320" height="130" class="chart-canvas mt-8"></canvas>
+                        <div class="card-stats" id="enhStatsA"></div>
+                    </div>
+                    <div class="panel canvas-card cyan-card">
+                        <div class="card-head">
+                            <span id="enhLabelB">// METODE_B</span>
+                            <span class="tag tag-cyan">LUT_B</span>
+                        </div>
+                        <div class="canvas-wrap">
+                            <canvas id="enhCanvasB"></canvas>
+                        </div>
+                        <canvas id="enhHistB" width="320" height="130" class="chart-canvas mt-8"></canvas>
+                        <div class="card-stats" id="enhStatsB"></div>
+                    </div>
+                </div>
+
+                <div class="analytics-grid mt-12">
+                    <div class="panel chart-card">
+                        <div class="card-head">
+                            <span>// KURVA_TRANSFORMASI s = T(r)</span>
+                            <span class="legend">
+                                <span class="lg-green">■ A</span>
+                                <span class="lg-cyan">■ B</span>
+                                <span class="lg-dim">-- Identitas</span>
+                            </span>
+                        </div>
+                        <canvas id="enhCurveCanvas" width="420" height="190" class="chart-canvas"></canvas>
+                    </div>
+                    <div class="panel analysis-card">
+                        <div class="card-head">
+                            <span>// ANALISIS_PERBANDINGAN</span>
+                            <span class="tag tag-amber">AUTO_LOG</span>
+                        </div>
+                        <ul class="log-list" id="enhAnalysisLog"></ul>
+                        <div class="btn-row mt-8">
+                            <button class="btn btn-primary btn-sm" id="btnDownloadEnhA" type="button">[↓ UNDUH A]</button>
+                            <button class="btn btn-cyan btn-sm" id="btnDownloadEnhB" type="button">[↓ UNDUH B]</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPRESSION COMPARISON VIEWPORT (MODULE 06: BONUS) -->
+            <section id="viewCompression" class="viewport-group hidden">
+                <div class="canvas-grid-3">
+                    <div class="panel canvas-card">
+                        <div class="card-head">
+                            <span>// ASLI (RAW 8-BIT)</span>
+                            <span class="tag" id="cmpTagRaw">-</span>
+                        </div>
+                        <div class="canvas-wrap">
+                            <canvas id="cmpCanvasOrig"></canvas>
+                        </div>
+                        <div class="card-stats" id="cmpStatsRaw"></div>
+                    </div>
+                    <div class="panel canvas-card amber-card">
+                        <div class="card-head">
+                            <span>// LOSSY: JPEG (DCT+Q)</span>
+                            <span class="tag tag-amber" id="cmpTagJpeg">Q=35</span>
+                        </div>
+                        <div class="canvas-wrap">
+                            <canvas id="cmpCanvasJpeg"></canvas>
+                        </div>
+                        <div class="card-stats" id="cmpStatsJpeg"></div>
+                    </div>
+                    <div class="panel canvas-card cyan-card">
+                        <div class="card-head">
+                            <span>// LOSSLESS: RLE & HUFFMAN</span>
+                            <span class="tag tag-cyan" id="cmpTagLossless">LOSS=0</span>
+                        </div>
+                        <div class="canvas-wrap">
+                            <canvas id="cmpCanvasLossless"></canvas>
+                        </div>
+                        <div class="card-stats" id="cmpStatsLossless"></div>
+                    </div>
+                </div>
+
+                <!-- Comparison chart + Table -->
+                <div class="analytics-grid mt-12">
+                    <div class="panel chart-card">
+                        <div class="card-head">
+                            <span>// BENCHMARK_UKURAN_FILE (KB)</span>
+                            <span class="tag tag-green">LOWER = BETTER</span>
+                        </div>
+                        <canvas id="cmpBarCanvas" width="460" height="210" class="chart-canvas"></canvas>
+                    </div>
+                    <div class="panel analysis-card">
+                        <div class="card-head">
+                            <span>// TABEL_PERBANDINGAN</span>
+                            <span class="tag tag-cyan">LIVE</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="cyber-table" id="cmpTable">
+                                <thead>
+                                    <tr>
+                                        <th>Metode</th>
+                                        <th>Tipe</th>
+                                        <th>Ukuran</th>
+                                        <th>Rasio</th>
+                                        <th>bpp</th>
+                                        <th>PSNR</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <ul class="log-list mt-8" id="cmpSummaryLog"></ul>
+                    </div>
+                </div>
+
+                <!-- Deep inspection: 8x8 DCT Block + Huffman Codes + RLE preview -->
+                <div class="analytics-grid mt-12">
+                    <div class="panel analysis-card">
+                        <div class="card-head">
+                            <span>// INSPEKSI_BLOK_8x8 (DCT & KUANTISASI)</span>
+                            <span class="tag tag-amber">TENGAH CITRA</span>
+                        </div>
+                        <div class="block-grid" id="dctBlockInspect"></div>
+                    </div>
+                    <div class="panel analysis-card">
+                        <div class="card-head">
+                            <span>// SAMPEL_KODE_HUFFMAN &amp; STREAM_RLE</span>
+                            <span class="tag tag-cyan">BITSTREAM</span>
+                        </div>
+                        <div id="huffmanInspect"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THEORY & ALGORITHM PANEL -->
+            <section class="panel theory-panel" id="theoryPanel">
+                <div class="card-head">
+                    <span>// DOKUMENTASI_TEORI &amp; ALUR_ALGORITMA (PANDUAN DEMO)</span>
+                    <button class="btn btn-ghost btn-sm" id="btnToggleTheory" type="button">[TOGGLE]</button>
+                </div>
+                <div class="theory-body" id="theoryBody">
+                    <div>
+                        <div class="theory-label">RUMUS_MATEMATIS</div>
+                        <pre class="code-box" id="theoryFormulas"></pre>
+                    </div>
+                    <div>
+                        <div class="theory-label">LANGKAH_ALGORITMA (FLOWCHART)</div>
+                        <ol class="steps-list" id="theorySteps"></ol>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/color.js"></script>
+    <script src="js/pixel.js"></script>
+    <script src="js/histogram.js"></script>
+    <script src="js/geometry.js"></script>
+    <script src="js/enhancement.js"></script>
+    <script src="js/compression.js"></script>
+    <script src="js/theory.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
