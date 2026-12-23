@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+    <attributes>
+        <attribute name="name" value="04_Kompresi_RLE_Lossless"/>
+        <attribute name="authors" value="Saffanah Azzahra - 2517051076"/>
+        <attribute name="about" value="Simulasi Bonus Pemampatan Citra Lossless: Run-Length Encoding (RLE)"/>
+        <attribute name="saved" value="2026-12-23 04:36:00 PM"/>
+        <attribute name="created" value="U2FmZmFuYWg7MjAyNi0xMi0yMyAwNDozNjowMCBQTTswMDAw"/>
+        <attribute name="edited" value="U2FmZmFuYWg7MjAyNi0xMi0yMyAwNDozNjowMCBQTTswMDAw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Simulasi deret 12 piksel biner/seragam untuk menunjukkan cara kerja RLE"/>
+            <declare name="n, i, count, totalRun, compressedBytes" type="Integer" array="False" size=""/>
+            <declare name="ratio, savingsPct" type="Real" array="False" size=""/>
+            <declare name="masihSama" type="Boolean" array="False" size=""/>
+            <assign variable="n" expression="12"/>
+            <declare name="data" type="Integer" array="True" size="12"/>
+            <assign variable="data[0]" expression="0"/>
+            <assign variable="data[1]" expression="0"/>
+            <assign variable="data[2]" expression="0"/>
+            <assign variable="data[3]" expression="0"/>
+            <assign variable="data[4]" expression="255"/>
+            <assign variable="data[5]" expression="255"/>
+            <assign variable="data[6]" expression="255"/>
+            <assign variable="data[7]" expression="255"/>
+            <assign variable="data[8]" expression="255"/>
+            <assign variable="data[9]" expression="0"/>
+            <assign variable="data[10]" expression="0"/>
+            <assign variable="data[11]" expression="0"/>
+            <output expression="&quot;=== BONUS PEMAMPATAN CITRA LOSSLESS: RLE ===&quot;" newline="True"/>
+            <output expression="&quot;Data input (12 byte): 0,0,0,0, 255,255,255,255,255, 0,0,0&quot;" newline="True"/>
+            <assign variable="i" expression="0"/>
+            <assign variable="totalRun" expression="0"/>
+            <while expression="i &lt; n">
+                <assign variable="count" expression="1"/>
+                <assign variable="masihSama" expression="True"/>
+                <while expression="masihSama &amp;&amp; ((i + count) &lt; n)">
+                    <if expression="data[i + count] == data[i]">
+                        <then>
+                            <assign variable="count" expression="count + 1"/>
+                        </then>
+                        <else>
+                            <assign variable="masihSama" expression="False"/>
+                        </else>
+                    </if>
+                </while>
+                <assign variable="totalRun" expression="totalRun + 1"/>
+                <output expression="&quot;Run &quot; &amp; totalRun &amp; &quot; : (&quot; &amp; count &amp; &quot; x &quot; &amp; data[i] &amp; &quot;)&quot;" newline="True"/>
+                <assign variable="i" expression="i + count"/>
+            </while>
+            <comment text="Setiap pasangan (jumlah, nilai) membutuhkan 2 byte"/>
+            <assign variable="compressedBytes" expression="totalRun * 2"/>
+            <assign variable="ratio" expression="(n * 1.0) / compressedBytes"/>
+            <assign variable="savingsPct" expression="(1.0 - ((compressedBytes * 1.0) / n)) * 100.0"/>
+            <output expression="&quot;--- RINGKASAN RLE ---&quot;" newline="True"/>
+            <output expression="&quot;Ukuran Asli     : &quot; &amp; n &amp; &quot; byte&quot;" newline="True"/>
+            <output expression="&quot;Total Run       : &quot; &amp; totalRun &amp; &quot; pasangan&quot;" newline="True"/>
+            <output expression="&quot;Ukuran RLE      : &quot; &amp; compressedBytes &amp; &quot; byte&quot;" newline="True"/>
+            <output expression="&quot;Rasio Kompresi  : &quot; &amp; ToFixed(ratio, 2) &amp; &quot; : 1&quot;" newline="True"/>
+            <output expression="&quot;Penghematan     : &quot; &amp; ToFixed(savingsPct, 1) &amp; &quot; % (Lossless, MSE = 0)&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

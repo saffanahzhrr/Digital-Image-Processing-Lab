@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+    <attributes>
+        <attribute name="name" value="03_Perbaikan_Citra_NPM6_Gamma_vs_HE"/>
+        <attribute name="authors" value="Saffanah Azzahra - 2517051076"/>
+        <attribute name="about" value="Perbandingan Gamma Correction vs Histogram Equalization untuk tugas khusus NPM[9]=6"/>
+        <attribute name="saved" value="2026-12-23 04:35:00 PM"/>
+        <attribute name="created" value="U2FmZmFuYWg7MjAyNi0xMi0yMyAwNDozNTowMCBQTTswMDAw"/>
+        <attribute name="edited" value="U2FmZmFuYWg7MjAyNi0xMi0yMyAwNDozNTowMCBQTTswMDAw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Simulasi citra mini 8 piksel (contoh area gelap / minim cahaya)"/>
+            <declare name="n, i, j, rankCount" type="Integer" array="False" size=""/>
+            <declare name="gamma" type="Real" array="False" size=""/>
+            <declare name="sumGamma, sumHE, sumAsli, diffG, diffH, mseG, mseH" type="Real" array="False" size=""/>
+            <assign variable="n" expression="8"/>
+            <declare name="pAsli, pGamma, pHE" type="Integer" array="True" size="8"/>
+            <comment text="Nilai contoh piksel minim cahaya (didominasi nilai rendah 15..110)"/>
+            <assign variable="pAsli[0]" expression="15"/>
+            <assign variable="pAsli[1]" expression="28"/>
+            <assign variable="pAsli[2]" expression="28"/>
+            <assign variable="pAsli[3]" expression="42"/>
+            <assign variable="pAsli[4]" expression="55"/>
+            <assign variable="pAsli[5]" expression="70"/>
+            <assign variable="pAsli[6]" expression="95"/>
+            <assign variable="pAsli[7]" expression="110"/>
+            <output expression="&quot;=== PERBAIKAN CITRA (NPM[9]=6): GAMMA vs HISTOGRAM EQUALIZATION ===&quot;" newline="True"/>
+            <output expression="&quot;Masukkan nilai Gamma (contoh: 0.5 untuk menerangkan):&quot;" newline="True"/>
+            <input variable="gamma"/>
+            <assign variable="sumAsli" expression="0"/>
+            <assign variable="sumGamma" expression="0"/>
+            <assign variable="sumHE" expression="0"/>
+            <assign variable="mseG" expression="0"/>
+            <assign variable="mseH" expression="0"/>
+            <comment text="Loop utama: proses setiap piksel dengan Gamma dan Histogram Equalization (CDF)"/>
+            <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+                <comment text="CABANG A: Gamma Correction -> s = 255 * (r / 255)^gamma"/>
+                <assign variable="pGamma[i]" expression="Int((255.0 * ((pAsli[i] / 255.0) ^ gamma)) + 0.5)"/>
+                <if expression="pGamma[i] &gt; 255">
+                    <then>
+                        <assign variable="pGamma[i]" expression="255"/>
+                    </then>
+                    <else/>
+                </if>
+                <comment text="CABANG B: Histogram Equalization berbasis CDF kumulatif"/>
+                <assign variable="rankCount" expression="0"/>
+                <for variable="j" start="0" end="n - 1" direction="inc" step="1">
+                    <if expression="pAsli[j] &lt;= pAsli[i]">
+                        <then>
+                            <assign variable="rankCount" expression="rankCount + 1"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+                <comment text="Normalisasi CDF (cdf_min = 1 untuk data terkecil unik)"/>
+                <assign variable="pHE[i]" expression="Int((((rankCount - 1) * 255.0) / (n - 1)) + 0.5)"/>
+                <comment text="Akumulasi statistik rata-rata dan MSE terhadap citra asli"/>
+                <assign variable="sumAsli" expression="sumAsli + pAsli[i]"/>
+                <assign variable="sumGamma" expression="sumGamma + pGamma[i]"/>
+                <assign variable="sumHE" expression="sumHE + pHE[i]"/>
+                <assign variable="diffG" expression="pAsli[i] - pGamma[i]"/>
+                <assign variable="diffH" expression="pAsli[i] - pHE[i]"/>
+                <assign variable="mseG" expression="mseG + (diffG * diffG)"/>
+                <assign variable="mseH" expression="mseH + (diffH * diffH)"/>
+                <output expression="&quot;Piksel[&quot; &amp; i &amp; &quot;] Asli=&quot; &amp; pAsli[i] &amp; &quot;  | Gamma=&quot; &amp; pGamma[i] &amp; &quot;  | HE=&quot; &amp; pHE[i]" newline="True"/>
+            </for>
+            <assign variable="mseG" expression="mseG / n"/>
+            <assign variable="mseH" expression="mseH / n"/>
+            <output expression="&quot;--- RINGKASAN PERBANDINGAN ---&quot;" newline="True"/>
+            <output expression="&quot;Mean Asli  : &quot; &amp; ToFixed(sumAsli / n, 2)" newline="True"/>
+            <output expression="&quot;Mean Gamma : &quot; &amp; ToFixed(sumGamma / n, 2) &amp; &quot;  | MSE = &quot; &amp; ToFixed(mseG, 2)" newline="True"/>
+            <output expression="&quot;Mean HE    : &quot; &amp; ToFixed(sumHE / n, 2) &amp; &quot;  | MSE = &quot; &amp; ToFixed(mseH, 2)" newline="True"/>
+            <output expression="&quot;Catatan: Gamma menaikkan gelap secara halus; HE menyebar penuh 0..255.&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

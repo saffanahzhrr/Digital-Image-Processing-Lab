@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+    <attributes>
+        <attribute name="name" value="02_Operasi_Piksel_Intensitas"/>
+        <attribute name="authors" value="Saffanah Azzahra - 2517051076"/>
+        <attribute name="about" value="Simulasi Brightness, Contrast, Image Negative, dan Clamping [0..255]"/>
+        <attribute name="saved" value="2026-12-23 04:35:00 PM"/>
+        <attribute name="created" value="U2FmZmFuYWg7MjAyNi0xMi0yMyAwNDozNTowMCBQTTswMDAw"/>
+        <attribute name="edited" value="U2FmZmFuYWg7MjAyNi0xMi0yMyAwNDozNTowMCBQTTswMDAw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="r, offset, neg, bright, contrastOut" type="Integer" array="False" size=""/>
+            <declare name="persen, faktor" type="Real" array="False" size=""/>
+            <output expression="&quot;=== OPERASI INTENSITAS PIKSEL (UAS PCD - 2517051076) ===&quot;" newline="True"/>
+            <output expression="&quot;Masukkan intensitas piksel awal r (0-255):&quot;" newline="True"/>
+            <input variable="r"/>
+            <output expression="&quot;Masukkan offset Brightness (mis. 40 atau -30):&quot;" newline="True"/>
+            <input variable="offset"/>
+            <output expression="&quot;Masukkan persen Contrast (mis. 50):&quot;" newline="True"/>
+            <input variable="persen"/>
+            <comment text="1. Brightness: s = clip(r + offset)"/>
+            <assign variable="bright" expression="Clamp(r + offset)"/>
+            <comment text="2. Contrast linear: s = clip(128 + faktor * (r - 128))"/>
+            <assign variable="faktor" expression="(100.0 + persen) / 100.0"/>
+            <assign variable="contrastOut" expression="Clamp(Int(128 + faktor * (r - 128) + 0.5))"/>
+            <comment text="3. Image Negative: s = 255 - r"/>
+            <assign variable="neg" expression="255 - r"/>
+            <output expression="&quot;--- HASIL OPERASI INTENSITAS ---&quot;" newline="True"/>
+            <output expression="&quot;Brightness     : &quot; &amp; bright" newline="True"/>
+            <output expression="&quot;Contrast (a=&quot; &amp; ToFixed(faktor, 2) &amp; &quot;): &quot; &amp; contrastOut" newline="True"/>
+            <output expression="&quot;Image Negative : &quot; &amp; neg" newline="True"/>
+        </body>
+    </function>
+    <function name="Clamp" type="Integer" variable="hasil">
+        <parameters>
+            <parameter name="nilai" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="hasil" type="Integer" array="False" size=""/>
+            <if expression="nilai &lt; 0">
+                <then>
+                    <assign variable="hasil" expression="0"/>
+                </then>
+                <else>
+                    <if expression="nilai &gt; 255">
+                        <then>
+                            <assign variable="hasil" expression="255"/>
+                        </then>
+                        <else>
+                            <assign variable="hasil" expression="nilai"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
